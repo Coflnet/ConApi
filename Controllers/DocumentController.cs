@@ -54,6 +54,8 @@ public class DocumentController : ControllerBase
     public async Task<ActionResult<Document>> CreateDocument([FromBody] UploadDocumentDto dto)
     {
     var userId = this.GetUserId();
+        if (!DocumentService.IsOwnStorageKey(userId, dto.StorageKey))
+            return BadRequest("Unknown storage key");
 
         var document = await _documentService.CreateDocument(
             userId,
