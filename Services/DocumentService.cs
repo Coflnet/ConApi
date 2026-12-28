@@ -131,6 +131,12 @@ public class DocumentService
     }
 
     /// <summary>
+    /// <see cref="GetUploadUrl"/> issues keys below the user's own folder only.
+    /// </summary>
+    public static bool IsOwnStorageKey(Guid userId, string? storageKey)
+        => storageKey?.StartsWith($"{userId}/", StringComparison.Ordinal) == true;
+
+    /// <summary>
     /// Create document metadata after successful upload
     /// </summary>
     public async Task<Document> CreateDocument(Guid userId, string fileName, string storageKey, 
